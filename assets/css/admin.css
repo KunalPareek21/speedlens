@@ -1,0 +1,1396 @@
+/**
+ * SpeedLens Admin Stylesheet
+ *
+ * Pure CSS — no preprocessor, no build step, no framework.
+ * Uses CSS custom properties throughout for consistency and theming.
+ *
+ * @package SpeedLens
+ */
+
+/* ==========================================================================
+   1. CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ========================================================================== */
+
+:root {
+	/* Brand */
+	--sl-brand:            #7c3aed;
+	--sl-brand-hover:      #6d28d9;
+	--sl-brand-dim:        rgba(124, 58, 237, 0.12);
+
+	/* Severity */
+	--sl-ok:               #10b981;
+	--sl-warn:             #f59e0b;
+	--sl-critical:         #ef4444;
+	--sl-ok-bg:            rgba(16, 185, 129, 0.08);
+	--sl-warn-bg:          rgba(245, 158, 11, 0.08);
+	--sl-critical-bg:      rgba(239, 68, 68, 0.08);
+	--sl-ok-border:        rgba(16, 185, 129, 0.3);
+	--sl-warn-border:      rgba(245, 158, 11, 0.3);
+	--sl-critical-border:  rgba(239, 68, 68, 0.3);
+
+	/* Sidebar */
+	--sl-sidebar-bg:       #0f172a;
+	--sl-sidebar-width:    220px;
+	--sl-sidebar-text:     #94a3b8;
+	--sl-sidebar-active:   #f8fafc;
+	--sl-sidebar-hover:    rgba(255, 255, 255, 0.04);
+	--sl-sidebar-active-bg: rgba(124, 58, 237, 0.15);
+	--sl-sidebar-border:   rgba(148, 163, 184, 0.08);
+
+	/* Content */
+	--sl-bg:               #f8fafc;
+	--sl-panel-bg:         #ffffff;
+	--sl-panel-border:     #e2e8f0;
+	--sl-panel-radius:     10px;
+	--sl-panel-shadow:     0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+	/* Text */
+	--sl-text:             #0f172a;
+	--sl-text-2:           #475569;
+	--sl-text-muted:       #94a3b8;
+	--sl-mono:             ui-monospace, 'Cascadia Code', 'JetBrains Mono', 'Fira Code', monospace;
+
+	/* Spacing */
+	--sl-gap:              20px;
+	--sl-pad:              20px;
+	--sl-radius:           8px;
+
+	/* Transitions */
+	--sl-t:                150ms ease;
+}
+
+/* ==========================================================================
+   2. WORDPRESS ADMIN OVERRIDES
+   ========================================================================== */
+
+body.toplevel_page_speedlens .wrap,
+body[class*="speedlens_page_"] .wrap {
+	margin: 0 !important;
+	padding: 0 !important;
+	max-width: none !important;
+}
+
+body.toplevel_page_speedlens #wpbody-content,
+body[class*="speedlens_page_"] #wpbody-content {
+	padding-bottom: 0;
+}
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+
+.speedlens-wrap {
+	display: flex;
+	min-height: calc(100vh - 32px);
+	background: var(--sl-bg);
+	margin: -8px -20px 0;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	font-size: 14px;
+	color: var(--sl-text);
+	box-sizing: border-box;
+}
+
+.speedlens-wrap *,
+.speedlens-wrap *::before,
+.speedlens-wrap *::after {
+	box-sizing: border-box;
+}
+
+.sl-sidebar {
+	width: var(--sl-sidebar-width);
+	min-width: var(--sl-sidebar-width);
+	background: var(--sl-sidebar-bg);
+	display: flex;
+	flex-direction: column;
+	position: sticky;
+	top: 32px;
+	height: calc(100vh - 32px);
+	overflow-y: auto;
+	overflow-x: hidden;
+	flex-shrink: 0;
+	scrollbar-width: thin;
+	scrollbar-color: rgba(148, 163, 184, 0.15) transparent;
+}
+
+.sl-main {
+	flex: 1;
+	min-width: 0;
+	overflow-x: hidden;
+}
+
+.sl-content {
+	max-width: 1360px;
+	padding: var(--sl-gap);
+}
+
+/* ==========================================================================
+   4. SIDEBAR & NAVIGATION
+   ========================================================================== */
+
+.sl-sidebar-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 20px 16px 16px;
+	border-bottom: 1px solid var(--sl-sidebar-border);
+	flex-shrink: 0;
+}
+
+.sl-logo {
+	width: 22px;
+	height: 22px;
+	color: var(--sl-brand);
+	flex-shrink: 0;
+}
+
+.sl-logo-text {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--sl-sidebar-active);
+	letter-spacing: -0.01em;
+}
+
+.sl-nav {
+	padding: 8px 0;
+	flex: 1;
+}
+
+.sl-nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 16px;
+	color: var(--sl-sidebar-text);
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	transition: background var(--sl-t), color var(--sl-t);
+	border-left: 3px solid transparent;
+	line-height: 1.4;
+}
+
+.sl-nav-item:hover {
+	background: var(--sl-sidebar-hover);
+	color: #cbd5e1;
+	text-decoration: none;
+}
+
+.sl-nav-item--active {
+	background: var(--sl-sidebar-active-bg);
+	color: var(--sl-sidebar-active);
+	border-left-color: var(--sl-brand);
+}
+
+.sl-nav-item .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	line-height: 1;
+}
+
+.sl-nav-label {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.sl-sidebar-footer {
+	padding: 12px 16px;
+	border-top: 1px solid var(--sl-sidebar-border);
+	flex-shrink: 0;
+}
+
+.sl-version {
+	font-size: 11px;
+	color: rgba(148, 163, 184, 0.5);
+	font-family: var(--sl-mono);
+}
+
+/* ==========================================================================
+   5. PAGE HEADER
+   ========================================================================== */
+
+.sl-page-header {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	margin-bottom: var(--sl-gap);
+	flex-wrap: wrap;
+}
+
+.sl-page-header-text {
+	flex: 1;
+	min-width: 0;
+}
+
+.sl-page-title {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--sl-text);
+	margin: 0 0 4px;
+	line-height: 1.3;
+}
+
+.sl-page-desc {
+	font-size: 13px;
+	color: var(--sl-text-muted);
+	margin: 0;
+}
+
+/* ==========================================================================
+   6. METRIC GRID & CARDS
+   ========================================================================== */
+
+.sl-metric-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 14px;
+	margin-bottom: var(--sl-gap);
+}
+
+.sl-metric-grid--3col {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.sl-metric-card {
+	background: var(--sl-panel-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-panel-radius);
+	padding: 16px 20px;
+	box-shadow: var(--sl-panel-shadow);
+	border-left: 3px solid transparent;
+	transition: border-color var(--sl-t);
+}
+
+.sl-metric-card--ok       { border-left-color: var(--sl-ok); }
+.sl-metric-card--warn     { border-left-color: var(--sl-warn); }
+.sl-metric-card--critical { border-left-color: var(--sl-critical); }
+
+.sl-metric-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--sl-text-muted);
+	margin-bottom: 6px;
+}
+
+.sl-metric-value {
+	font-size: 28px;
+	font-weight: 700;
+	font-family: var(--sl-mono);
+	color: var(--sl-text);
+	line-height: 1;
+	margin-bottom: 2px;
+}
+
+.sl-metric-unit {
+	font-size: 11px;
+	color: var(--sl-text-muted);
+}
+
+/* ==========================================================================
+   7. PANELS
+   ========================================================================== */
+
+.sl-panel {
+	background: var(--sl-panel-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-panel-radius);
+	box-shadow: var(--sl-panel-shadow);
+	margin-bottom: var(--sl-gap);
+}
+
+.sl-panel-grid--2col {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--sl-gap);
+}
+
+.sl-panel--full {
+	grid-column: 1 / -1;
+}
+
+.sl-panel-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px var(--sl-pad);
+	border-bottom: 1px solid var(--sl-panel-border);
+	flex-wrap: wrap;
+}
+
+.sl-panel-title {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--sl-text);
+	margin: 0;
+}
+
+.sl-panel-link {
+	font-size: 12px;
+	color: var(--sl-brand);
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.sl-panel-link:hover {
+	text-decoration: underline;
+}
+
+.sl-panel-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.sl-panel-body {
+	padding: var(--sl-pad);
+}
+
+.sl-panel-body--no-pad {
+	padding: 0;
+}
+
+.sl-panel--notice .sl-panel-body {
+	background: #eff6ff;
+	border-radius: 0 0 var(--sl-panel-radius) var(--sl-panel-radius);
+}
+
+/* ==========================================================================
+   8. TABLES
+   ========================================================================== */
+
+.sl-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.sl-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-size: 13px;
+}
+
+.sl-th {
+	padding: 10px 14px;
+	text-align: left;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--sl-text-muted);
+	border-bottom: 1px solid var(--sl-panel-border);
+	background: var(--sl-bg);
+	white-space: nowrap;
+}
+
+.sl-th--sortable {
+	cursor: pointer;
+	user-select: none;
+}
+
+.sl-th--sortable:hover {
+	color: var(--sl-text);
+}
+
+.sl-th--sortable .sl-sort-icon::after {
+	content: ' ↕';
+	opacity: 0.35;
+	font-size: 10px;
+}
+
+.sl-th--sortable[aria-sort="ascending"]  .sl-sort-icon::after { content: ' ↑'; opacity: 1; }
+.sl-th--sortable[aria-sort="descending"] .sl-sort-icon::after { content: ' ↓'; opacity: 1; }
+
+.sl-cell {
+	padding: 10px 14px;
+	border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+	color: var(--sl-text-2);
+	vertical-align: middle;
+}
+
+.sl-cell--mono {
+	font-family: var(--sl-mono);
+	font-size: 12px;
+}
+
+.sl-cell--center {
+	text-align: center;
+}
+
+.sl-cell--muted {
+	color: var(--sl-text-muted);
+	font-size: 12px;
+}
+
+tr:last-child .sl-cell {
+	border-bottom: none;
+}
+
+tbody tr:hover .sl-cell {
+	background: rgba(124, 58, 237, 0.025);
+}
+
+tbody tr[data-plugin] {
+	cursor: pointer;
+}
+
+/* Impact bar cell */
+.sl-cell--bar {
+	width: 120px;
+}
+
+.sl-impact-bar-wrap {
+	height: 6px;
+	background: var(--sl-bg);
+	border-radius: 3px;
+	overflow: hidden;
+	border: 1px solid var(--sl-panel-border);
+}
+
+.sl-impact-bar {
+	height: 100%;
+	background: var(--sl-brand);
+	border-radius: 3px;
+	min-width: 2px;
+	transition: width 0.4s ease;
+}
+
+tr.sl-row--warn .sl-impact-bar     { background: var(--sl-warn); }
+tr.sl-row--critical .sl-impact-bar { background: var(--sl-critical); }
+
+/* ==========================================================================
+   9. BADGES
+   ========================================================================== */
+
+.sl-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 100px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+	border: 1px solid transparent;
+}
+
+.sl-badge--ok       { background: var(--sl-ok-bg);       color: var(--sl-ok);       border-color: var(--sl-ok-border); }
+.sl-badge--warn     { background: var(--sl-warn-bg);     color: var(--sl-warn);     border-color: var(--sl-warn-border); }
+.sl-badge--critical { background: var(--sl-critical-bg); color: var(--sl-critical); border-color: var(--sl-critical-border); }
+
+/* ==========================================================================
+   10. BUTTONS
+   ========================================================================== */
+
+.sl-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border-radius: var(--sl-radius);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background var(--sl-t), border-color var(--sl-t), color var(--sl-t), opacity var(--sl-t);
+	text-decoration: none;
+	white-space: nowrap;
+	line-height: 1.4;
+}
+
+.sl-btn:focus-visible {
+	outline: 2px solid var(--sl-brand);
+	outline-offset: 2px;
+}
+
+.sl-btn--primary {
+	background: var(--sl-brand);
+	color: #fff;
+	border-color: var(--sl-brand);
+}
+
+.sl-btn--primary:hover {
+	background: var(--sl-brand-hover);
+	border-color: var(--sl-brand-hover);
+	color: #fff;
+	text-decoration: none;
+}
+
+.sl-btn--ghost {
+	background: transparent;
+	color: var(--sl-text-2);
+	border-color: var(--sl-panel-border);
+}
+
+.sl-btn--ghost:hover {
+	background: var(--sl-bg);
+	color: var(--sl-text);
+	text-decoration: none;
+}
+
+.sl-btn--sm {
+	padding: 4px 10px;
+	font-size: 12px;
+}
+
+.sl-btn--close {
+	padding: 4px 6px;
+	border-radius: 6px;
+}
+
+.sl-btn:disabled,
+.sl-btn[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+.sl-btn .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 1;
+}
+
+/* Filter buttons */
+.sl-filter-btn {
+	padding: 5px 12px;
+	border-radius: var(--sl-radius);
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	border: 1px solid var(--sl-panel-border);
+	background: var(--sl-panel-bg);
+	color: var(--sl-text-2);
+	transition: background var(--sl-t), color var(--sl-t), border-color var(--sl-t);
+}
+
+.sl-filter-btn:hover,
+.sl-filter-btn--active {
+	background: var(--sl-brand-dim);
+	color: var(--sl-brand);
+	border-color: var(--sl-brand);
+}
+
+.sl-filter-bar {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   11. FORMS & INPUTS
+   ========================================================================== */
+
+.sl-form-section {
+	margin-bottom: 28px;
+}
+
+.sl-form-section-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--sl-text);
+	border-bottom: 1px solid var(--sl-panel-border);
+	padding-bottom: 8px;
+	margin: 0 0 16px;
+}
+
+.sl-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-bottom: 16px;
+}
+
+.sl-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sl-text-2);
+}
+
+.sl-input,
+.sl-select {
+	padding: 8px 12px;
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-radius);
+	font-size: 13px;
+	color: var(--sl-text);
+	background: var(--sl-panel-bg);
+	width: 100%;
+	max-width: 360px;
+	transition: border-color var(--sl-t), outline var(--sl-t);
+}
+
+.sl-input:focus,
+.sl-select:focus {
+	outline: 2px solid var(--sl-brand);
+	outline-offset: -1px;
+	border-color: var(--sl-brand);
+}
+
+.sl-input[type="search"] {
+	max-width: 260px;
+}
+
+.sl-help {
+	font-size: 12px;
+	color: var(--sl-text-muted);
+	line-height: 1.4;
+}
+
+/* Search input */
+.sl-search-input {
+	padding: 7px 12px;
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-radius);
+	font-size: 13px;
+	color: var(--sl-text);
+	background: var(--sl-panel-bg);
+	width: 220px;
+}
+
+.sl-search-input:focus {
+	outline: 2px solid var(--sl-brand);
+	outline-offset: -1px;
+	border-color: var(--sl-brand);
+}
+
+/* API key input group */
+.sl-key-input-wrap {
+	display: flex;
+	gap: 6px;
+	max-width: 400px;
+}
+
+.sl-key-input-wrap .sl-input {
+	flex: 1;
+	max-width: none;
+}
+
+/* Toggle switch */
+.sl-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	cursor: pointer;
+	user-select: none;
+}
+
+.sl-toggle input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.sl-toggle-slider {
+	display: block;
+	width: 40px;
+	height: 22px;
+	background: #cbd5e1;
+	border-radius: 100px;
+	position: relative;
+	transition: background var(--sl-t);
+	flex-shrink: 0;
+}
+
+.sl-toggle-slider::after {
+	content: '';
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform var(--sl-t);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.sl-toggle input:checked + .sl-toggle-slider {
+	background: var(--sl-brand);
+}
+
+.sl-toggle input:checked + .sl-toggle-slider::after {
+	transform: translateX(18px);
+}
+
+.sl-toggle-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sl-text-2);
+}
+
+/* Form actions bar */
+.sl-form-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 0;
+	border-top: 1px solid var(--sl-panel-border);
+	margin-top: var(--sl-gap);
+}
+
+/* Provider cards */
+.sl-provider-card {
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-panel-radius);
+	padding: 16px;
+	margin-bottom: 12px;
+	transition: border-color var(--sl-t), background var(--sl-t);
+}
+
+.sl-provider-card--active {
+	border-color: var(--sl-brand);
+	background: var(--sl-brand-dim);
+}
+
+.sl-provider-card label {
+	cursor: pointer;
+}
+
+.sl-masked-key {
+	font-family: var(--sl-mono);
+	font-size: 12px;
+	background: var(--sl-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: 4px;
+	padding: 2px 8px;
+	color: var(--sl-text-muted);
+	display: inline-block;
+	margin-bottom: 8px;
+}
+
+.sl-connection-status {
+	font-size: 12px;
+	margin-left: 8px;
+	font-weight: 500;
+}
+
+.sl-connection-status--ok    { color: var(--sl-ok); }
+.sl-connection-status--error { color: var(--sl-critical); }
+
+/* ==========================================================================
+   12. TABS
+   ========================================================================== */
+
+.sl-tab-bar {
+	display: flex;
+	gap: 0;
+	border-bottom: 2px solid var(--sl-panel-border);
+	margin-bottom: var(--sl-gap);
+}
+
+.sl-tab {
+	padding: 10px 16px;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sl-text-muted);
+	background: none;
+	border: none;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -2px;
+	cursor: pointer;
+	transition: color var(--sl-t), border-color var(--sl-t);
+	white-space: nowrap;
+}
+
+.sl-tab:hover {
+	color: var(--sl-text);
+}
+
+.sl-tab--active {
+	color: var(--sl-brand);
+	border-bottom-color: var(--sl-brand);
+	font-weight: 600;
+}
+
+.sl-tab-panel[hidden] {
+	display: none;
+}
+
+/* Analysis tabs (inside insights page) */
+.sl-analysis-tabs {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   13. VITAL CHIPS
+   ========================================================================== */
+
+.sl-vitals-row {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.sl-vital-chip {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 120px;
+	padding: 16px 12px;
+	background: var(--sl-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-panel-radius);
+	text-align: center;
+	transition: border-color var(--sl-t);
+}
+
+.sl-vital-chip[data-score="good"]             { border-color: var(--sl-ok-border); }
+.sl-vital-chip[data-score="needs-improvement"]{ border-color: var(--sl-warn-border); }
+.sl-vital-chip[data-score="poor"]             { border-color: var(--sl-critical-border); }
+
+.sl-vital-name {
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: var(--sl-text-muted);
+}
+
+.sl-vital-value {
+	font-size: 22px;
+	font-weight: 700;
+	font-family: var(--sl-mono);
+	color: var(--sl-text);
+	margin: 5px 0 3px;
+	line-height: 1;
+}
+
+.sl-vital-badge {
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.sl-vital-chip[data-score="good"]              .sl-vital-badge { color: var(--sl-ok); }
+.sl-vital-chip[data-score="needs-improvement"] .sl-vital-badge { color: var(--sl-warn); }
+.sl-vital-chip[data-score="poor"]              .sl-vital-badge { color: var(--sl-critical); }
+
+.sl-vital-threshold {
+	font-size: 10px;
+	color: var(--sl-text-muted);
+	margin-top: 2px;
+}
+
+/* ==========================================================================
+   14. SKELETON LOADERS
+   ========================================================================== */
+
+@keyframes sl-shimmer {
+	0%   { background-position: -400px 0; }
+	100% { background-position:  400px 0; }
+}
+
+.sl-skeleton-list {
+	padding: 4px 0;
+}
+
+.sl-skeleton-row {
+	height: 16px;
+	border-radius: 4px;
+	margin-bottom: 10px;
+	background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+	background-size: 400px 100%;
+	animation: sl-shimmer 1.4s ease-in-out infinite;
+}
+
+.sl-skeleton-row:nth-child(2) { width: 80%; }
+.sl-skeleton-row:nth-child(3) { width: 60%; }
+.sl-skeleton-row:last-child   { margin-bottom: 0; }
+
+/* Loading state on metric cards */
+.sl-loading .sl-metric-value {
+	display: inline-block;
+	width: 60px;
+	height: 28px;
+	background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+	background-size: 400px 100%;
+	animation: sl-shimmer 1.4s ease-in-out infinite;
+	border-radius: 4px;
+	color: transparent;
+}
+
+.sl-loading .sl-vital-value {
+	display: inline-block;
+	width: 50px;
+	height: 22px;
+	background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+	background-size: 400px 100%;
+	animation: sl-shimmer 1.4s ease-in-out infinite;
+	border-radius: 4px;
+	color: transparent;
+}
+
+/* ==========================================================================
+   15. SPINNER
+   ========================================================================== */
+
+@keyframes sl-spin {
+	to { transform: rotate(360deg); }
+}
+
+.sl-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--sl-panel-border);
+	border-top-color: var(--sl-brand);
+	border-radius: 50%;
+	animation: sl-spin 0.7s linear infinite;
+	vertical-align: middle;
+}
+
+.sl-spinner--sm {
+	width: 14px;
+	height: 14px;
+}
+
+/* ==========================================================================
+   16. EMPTY STATES
+   ========================================================================== */
+
+.sl-empty-state {
+	text-align: center;
+	padding: 48px 24px;
+	color: var(--sl-text-muted);
+	font-size: 14px;
+}
+
+.sl-empty-state p {
+	margin: 0;
+}
+
+/* ==========================================================================
+   17. DETAIL / SLIDE-IN PANEL
+   ========================================================================== */
+
+.sl-detail-panel {
+	position: fixed;
+	top: 32px;
+	right: 0;
+	bottom: 0;
+	width: 420px;
+	max-width: 90vw;
+	z-index: 9999;
+	overflow-y: auto;
+	box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+	background: var(--sl-panel-bg);
+	border-left: 1px solid var(--sl-panel-border);
+}
+
+.sl-detail-panel[hidden] {
+	display: none;
+}
+
+.sl-detail-panel .sl-panel {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	margin: 0;
+}
+
+/* ==========================================================================
+   18. CHART CONTAINER
+   ========================================================================== */
+
+.sl-chart-canvas {
+	display: block;
+	width: 100%;
+	height: 240px;
+}
+
+.sl-chart-wrap {
+	width: 100%;
+	overflow: hidden;
+}
+
+/* ==========================================================================
+   19. WATERFALL
+   ========================================================================== */
+
+.sl-waterfall-wrap {
+	width: 100%;
+	min-height: 200px;
+	overflow-x: auto;
+}
+
+.sl-waterfall-legend {
+	display: flex;
+	gap: 20px;
+	padding-bottom: 16px;
+	flex-wrap: wrap;
+}
+
+.sl-legend-item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: var(--sl-text-2);
+}
+
+.sl-legend-swatch {
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	flex-shrink: 0;
+}
+
+.sl-legend-swatch--ok       { background: var(--sl-brand); }
+.sl-legend-swatch--warn     { background: var(--sl-warn); }
+.sl-legend-swatch--critical { background: var(--sl-critical); }
+
+/* ==========================================================================
+   20. PROSE (SYSTEM ANALYSIS / AI OUTPUT)
+   ========================================================================== */
+
+.sl-prose {
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--sl-text-2);
+}
+
+.sl-prose h2 {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--sl-text);
+	margin: 20px 0 8px;
+}
+
+.sl-prose h3 {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--sl-text);
+	margin: 16px 0 6px;
+}
+
+.sl-prose p {
+	margin: 0 0 10px;
+}
+
+.sl-prose strong {
+	color: var(--sl-text);
+	font-weight: 600;
+}
+
+.sl-prose code {
+	background: rgba(124, 58, 237, 0.08);
+	color: var(--sl-brand);
+	padding: 1px 5px;
+	border-radius: 4px;
+	font-family: var(--sl-mono);
+	font-size: 12px;
+}
+
+.sl-prose ul {
+	padding-left: 20px;
+	margin-bottom: 10px;
+}
+
+.sl-prose li {
+	margin-bottom: 4px;
+}
+
+.sl-prose hr {
+	border: none;
+	border-top: 1px solid var(--sl-panel-border);
+	margin: 16px 0;
+}
+
+/* ==========================================================================
+   21. NOTICES
+   ========================================================================== */
+
+.sl-notice {
+	padding: 12px 16px;
+	border-radius: var(--sl-radius);
+	border-left: 4px solid;
+	margin-bottom: var(--sl-gap);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.sl-notice--info    { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+.sl-notice--warn    { background: var(--sl-warn-bg); border-color: var(--sl-warn); color: #92400e; }
+.sl-notice--error   { background: var(--sl-critical-bg); border-color: var(--sl-critical); color: #991b1b; }
+.sl-notice--success { background: var(--sl-ok-bg); border-color: var(--sl-ok); color: #065f46; }
+
+/* ==========================================================================
+   22. PAGINATION
+   ========================================================================== */
+
+.sl-pagination {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+	padding-top: 16px;
+	flex-wrap: wrap;
+}
+
+.sl-pagination a,
+.sl-pagination span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 32px;
+	padding: 5px 10px;
+	border-radius: var(--sl-radius);
+	font-size: 13px;
+	border: 1px solid var(--sl-panel-border);
+	text-decoration: none;
+	color: var(--sl-text-2);
+	background: var(--sl-panel-bg);
+	transition: background var(--sl-t), border-color var(--sl-t), color var(--sl-t);
+}
+
+.sl-pagination a:hover {
+	background: var(--sl-bg);
+	text-decoration: none;
+}
+
+.sl-pagination .current,
+.sl-pagination .sl-page-current {
+	background: var(--sl-brand);
+	color: #fff;
+	border-color: var(--sl-brand);
+}
+
+/* ==========================================================================
+   23. SYSTEM INFO BAR
+   ========================================================================== */
+
+.sl-system-info {
+	border-top: 1px solid var(--sl-panel-border);
+	margin-top: var(--sl-gap);
+	padding-top: 12px;
+}
+
+.sl-system-info .sl-panel-body {
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.sl-info-item {
+	font-size: 12px;
+	color: var(--sl-text-muted);
+}
+
+.sl-info-item strong {
+	color: var(--sl-text-2);
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   24. CONTROLS BAR (period/device selectors)
+   ========================================================================== */
+
+.sl-controls-bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: var(--sl-gap);
+	flex-wrap: wrap;
+}
+
+.sl-controls-bar label {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sl-text-2);
+}
+
+.sl-device-filters,
+.sl-period-filters {
+	display: flex;
+	gap: 4px;
+}
+
+/* ==========================================================================
+   25. FILTER FORM (Logs page)
+   ========================================================================== */
+
+.sl-filter-form {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: var(--sl-gap);
+	padding: 14px var(--sl-pad);
+	background: var(--sl-panel-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-panel-radius);
+}
+
+/* ==========================================================================
+   26. PLUGIN DETAIL
+   ========================================================================== */
+
+.sl-plugin-name {
+	font-weight: 600;
+	color: var(--sl-text);
+	font-size: 13px;
+}
+
+.sl-plugin-slug {
+	font-size: 11px;
+	color: var(--sl-text-muted);
+	font-family: var(--sl-mono);
+	margin-top: 1px;
+}
+
+.sl-detail-metric-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.sl-detail-metric {
+	background: var(--sl-bg);
+	border: 1px solid var(--sl-panel-border);
+	border-radius: var(--sl-radius);
+	padding: 12px;
+	text-align: center;
+}
+
+.sl-detail-metric-value {
+	font-size: 20px;
+	font-weight: 700;
+	font-family: var(--sl-mono);
+	color: var(--sl-text);
+	line-height: 1;
+}
+
+.sl-detail-metric-label {
+	font-size: 11px;
+	color: var(--sl-text-muted);
+	margin-top: 4px;
+}
+
+/* ==========================================================================
+   27. UTILITY
+   ========================================================================== */
+
+.sl-muted {
+	color: var(--sl-text-muted);
+	font-size: 13px;
+}
+
+.sl-mono {
+	font-family: var(--sl-mono);
+	font-size: 12px;
+}
+
+.sl-truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 300px;
+}
+
+.sl-row--loading td {
+	padding: 20px;
+	text-align: center;
+}
+
+/* ==========================================================================
+   28. RESPONSIVE
+   ========================================================================== */
+
+@media screen and (max-width: 960px) {
+	.speedlens-wrap {
+		flex-direction: column;
+	}
+
+	.sl-sidebar {
+		width: 100%;
+		min-width: 0;
+		position: static;
+		height: auto;
+		flex-direction: row;
+		overflow-x: auto;
+		overflow-y: hidden;
+	}
+
+	.sl-sidebar-brand {
+		border-bottom: none;
+		border-right: 1px solid var(--sl-sidebar-border);
+		padding: 12px 16px;
+		white-space: nowrap;
+	}
+
+	.sl-nav {
+		display: flex;
+		flex-direction: row;
+		padding: 0;
+		overflow-x: auto;
+	}
+
+	.sl-nav-item {
+		border-left: none;
+		border-bottom: 3px solid transparent;
+		padding: 12px 14px;
+		white-space: nowrap;
+	}
+
+	.sl-nav-item--active {
+		border-bottom-color: var(--sl-brand);
+		border-left: none;
+	}
+
+	.sl-nav-label {
+		display: none;
+	}
+
+	.sl-sidebar-footer {
+		display: none;
+	}
+
+	.sl-panel-grid--2col {
+		grid-template-columns: 1fr;
+	}
+
+	.sl-detail-panel {
+		width: 100%;
+		max-width: none;
+		top: auto;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 70vh;
+		border-left: none;
+		border-top: 1px solid var(--sl-panel-border);
+	}
+}
+
+@media screen and (max-width: 600px) {
+	.sl-metric-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.sl-vitals-row {
+		gap: 8px;
+	}
+
+	.sl-vital-chip {
+		min-width: 90px;
+		padding: 12px 8px;
+	}
+
+	.sl-vital-value {
+		font-size: 18px;
+	}
+}
